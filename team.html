@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team Draft Room</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">🏀</div> TEAM DRAFT ROOM</div>
+    <nav class="nav-links"><a href="index.html">Home</a><a href="commissioner.html">Commissioner</a><a class="active" href="team.html">Teams</a><a href="display.html">Display</a></nav>
+  </header>
+
+  <main class="container">
+    <div id="modeNotice" class="notice warning"></div>
+    <div id="message" class="notice hidden"></div>
+
+    <section id="loginCard" class="card">
+      <div class="section-title"><div><h2>Enter your team draft room</h2><p>Select your team and enter the code provided by the commissioner.</p></div></div>
+      <div class="form-row two">
+        <div class="field"><label for="teamSelect">Team</label><select id="teamSelect"></select></div>
+        <div class="field"><label for="accessCode">Access code</label><input id="accessCode" type="password" placeholder="Team access code"></div>
+      </div>
+      <div class="actions"><button id="enterRoom" class="btn info">Enter draft room</button></div>
+    </section>
+
+    <section id="room" class="hidden">
+      <div class="card team-room-header">
+        <div id="teamLogo" class="logo-large"></div>
+        <div id="clockStatus" class="on-clock"></div>
+        <h1 id="teamTitle"></h1>
+        <div id="teamTimer" class="display-timer" style="font-size:clamp(2.5rem,8vw,5rem)">00:00</div>
+        <p id="pickMessage" style="color:var(--muted)"></p>
+        <div class="actions" style="justify-content:center"><button id="leaveRoom" class="btn secondary">Leave draft room</button></div>
+      </div>
+
+      <div class="section-title"><div><h2>Available players</h2><p>Search and choose a player when your team is on the clock.</p></div></div>
+      <section class="card">
+        <div class="field"><label for="playerSearch">Search players</label><input id="playerSearch" placeholder="Search name, position, or school"></div>
+        <div id="playerGrid" class="player-grid" style="margin-top:14px"></div>
+      </section>
+
+      <div class="section-title"><div><h2>Draft board</h2><p>Completed picks and upcoming teams.</p></div></div>
+      <section class="card"><div class="table-wrap"><table><thead><tr><th>Pick</th><th>Round</th><th>Team</th><th>Player</th></tr></thead><tbody id="draftBoard"></tbody></table></div></section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="team.js"></script>
+</body>
+</html>

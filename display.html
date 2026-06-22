@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Draft Display</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="display-page">
+  <main class="display-stage">
+    <header class="display-top">
+      <div id="draftTitle" class="display-title">LIVE BASKETBALL DRAFT</div>
+      <div id="pickLabel" class="display-pick">WAITING TO START</div>
+    </header>
+
+    <section class="clock-area">
+      <div id="statusKicker" class="kicker">ON THE CLOCK</div>
+      <h1 id="teamName">WAITING</h1>
+      <div id="teamAbbr" class="abbr"></div>
+      <div id="displayTimer" class="display-timer">00:00</div>
+    </section>
+
+    <footer class="display-bottom">
+      <div class="display-panel"><span>Previous pick</span><strong id="previousPick">No selection yet</strong></div>
+      <div class="display-panel"><span>Up next</span><strong id="nextTeam">Waiting for draft order</strong></div>
+    </footer>
+  </main>
+
+  <section id="announcement" class="announcement hidden">
+    <div>
+      <div id="announcementSmall" class="small">WITH THE PICK</div>
+      <h2 id="announcementPlayer">PLAYER NAME</h2>
+      <p id="announcementTeam"></p>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="display.js"></script>
+</body>
+</html>

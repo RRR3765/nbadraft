@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commissioner Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">🎛️</div> COMMISSIONER</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a><a class="active" href="commissioner.html">Commissioner</a><a href="team.html">Teams</a><a href="display.html">Display</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="modeNotice" class="notice warning"></div>
+    <div id="message" class="notice hidden"></div>
+
+    <section class="card">
+      <div class="section-title"><div><h2>Commissioner access</h2><p>Your password stays in this browser session.</p></div></div>
+      <div class="form-row two">
+        <div class="field"><label for="adminPassword">Commissioner password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter password"></div>
+        <div class="field"><label>&nbsp;</label><button id="savePassword" class="btn info">Save password for this tab</button></div>
+      </div>
+    </section>
+
+    <div class="section-title"><div><h2>Live draft control</h2><p>Control the clock and current selection.</p></div></div>
+    <section class="card">
+      <div id="statusStrip" class="status-strip"></div>
+      <div class="form-row two" style="margin-top:14px">
+        <div class="field"><label for="timerSeconds">Pick time in seconds</label><input id="timerSeconds" type="number" min="10" max="3600" value="120"></div>
+        <div class="field"><label for="adminPlayerSelect">Player for commissioner pick</label><select id="adminPlayerSelect"></select></div>
+      </div>
+      <div class="actions">
+        <button id="setTimer" class="btn secondary">Save timer</button>
+        <button id="startDraft" class="btn success">Start draft</button>
+        <button id="pauseDraft" class="btn secondary">Pause</button>
+        <button id="resumeDraft" class="btn info">Resume</button>
+        <button id="resetTimer" class="btn secondary">Reset timer</button>
+        <button id="makePick" class="btn">Make selected pick</button>
+        <button id="undoPick" class="btn danger">Undo last pick</button>
+        <button id="resetDraft" class="btn danger">Reset all selections</button>
+      </div>
+    </section>
+
+    <div class="grid grid-2">
+      <section>
+        <div class="section-title"><div><h2>Teams and selection order</h2><p>Move teams, then generate rounds.</p></div></div>
+        <div class="card">
+          <div class="form-row two">
+            <div class="field"><label for="teamName">Team name</label><input id="teamName" placeholder="Los Angeles Lakers"></div>
+            <div class="field"><label for="teamAbbr">Abbreviation</label><input id="teamAbbr" maxlength="5" placeholder="LAL"></div>
+            <div class="field"><label for="teamLogo">Logo URL (optional)</label><input id="teamLogo" placeholder="https://..."></div>
+            <div class="field"><label for="teamCode">Team access code</label><input id="teamCode" placeholder="Private team code"></div>
+          </div>
+          <div class="actions"><button id="addTeam" class="btn">Add team</button></div>
+          <div id="teamList" class="list" style="margin-top:14px"></div>
+          <hr style="border:0;border-top:1px solid var(--border);margin:18px 0">
+          <div class="form-row two">
+            <div class="field"><label for="roundCount">Number of rounds</label><input id="roundCount" type="number" min="1" max="20" value="1"></div>
+            <div class="field"><label for="snakeDraft">Draft style</label><select id="snakeDraft"><option value="false">Same order every round</option><option value="true">Snake order</option></select></div>
+          </div>
+          <div class="actions"><button id="generateOrder" class="btn info">Generate draft order</button><button id="clearOrder" class="btn danger">Clear order</button></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title"><div><h2>Players</h2><p>Add every selectable player.</p></div></div>
+        <div class="card">
+          <div class="form-row two">
+            <div class="field"><label for="playerName">Player name</label><input id="playerName" placeholder="Player name"></div>
+            <div class="field"><label for="playerPosition">Position</label><input id="playerPosition" placeholder="G, F, C"></div>
+            <div class="field"><label for="playerSchool">School / team</label><input id="playerSchool" placeholder="Duke"></div>
+            <div class="field"><label for="playerHeight">Height</label><input id="playerHeight" placeholder="6'8\""></div>
+            <div class="field"><label for="playerWeight">Weight</label><input id="playerWeight" placeholder="220"></div>
+            <div class="field"><label for="playerPhoto">Photo URL (optional)</label><input id="playerPhoto" placeholder="https://..."></div>
+          </div>
+          <div class="actions"><button id="addPlayer" class="btn">Add player</button></div>
+          <div id="playerList" class="list" style="margin-top:14px;max-height:520px;overflow:auto"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="section-title"><div><h2>Draft board</h2><p>Every pick updates live.</p></div></div>
+    <section class="card"><div class="table-wrap"><table><thead><tr><th>Pick</th><th>Round</th><th>Team</th><th>Player</th><th>Status</th></tr></thead><tbody id="draftBoard"></tbody></table></div></section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="commissioner.js"></script>
+</body>
+</html>
